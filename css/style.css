@@ -1,0 +1,337 @@
+@font-face {
+    font-family: "Vazirmatn";
+    src: url("../fonts/Vazirmatn.woff2") format("woff2");
+}
+
+/* Colors used in the whole site */
+:root {
+    --turquoise: #1a8a8a;
+    --turquoise-dark: #0f5f63;
+    --cream: #fbf6ea;
+    --gold: #c9a24d;
+    --text: #2b2b2b;
+}
+
+/* Basic rules for all elements */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Vazirmatn", Tahoma, sans-serif;
+    background-color: var(--cream);
+    color: var(--text);
+    line-height: 1.9;
+}
+
+a {
+    color: var(--turquoise-dark);
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header and menu */
+.site-header {
+    background-color: white;
+    border-bottom: 3px solid var(--gold);
+}
+
+.header-inner {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+.logo {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--turquoise);
+}
+
+.main-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 18px;
+}
+
+.main-nav a:hover {
+    color: var(--gold);
+}
+
+.nav-button {
+    background-color: var(--turquoise);
+    color: white !important;
+    padding: 4px 16px;
+    border-radius: 20px;
+}
+
+.user-name {
+    color: var(--gold);
+}
+
+/* Banner of the home page */
+.hero {
+    background-color: var(--turquoise-dark);
+    background-image: radial-gradient(circle, rgba(201, 162, 77, 0.3) 2px, transparent 2px);
+    background-size: 28px 28px;
+    color: white;
+    text-align: center;
+    padding: 80px 0;
+}
+
+.hero h1 {
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.hero p {
+    margin-bottom: 25px;
+    font-size: 18px;
+}
+
+/* Sections, titles and buttons */
+.section {
+    padding-top: 40px;
+    padding-bottom: 20px;
+}
+
+.section-title {
+    text-align: center;
+    color: var(--turquoise-dark);
+    margin-bottom: 25px;
+}
+
+.section-title::after {
+    content: "✦";
+    display: block;
+    color: var(--gold);
+    font-size: 18px;
+}
+
+.section-text {
+    max-width: 800px;
+    margin: 0 auto 15px auto;
+    text-align: center;
+}
+
+.btn {
+    display: inline-block;
+    background-color: var(--turquoise);
+    color: white;
+    padding: 8px 22px;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--turquoise-dark);
+}
+
+.btn-gold {
+    background-color: var(--gold);
+}
+
+/* Product cards */
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+.product-card {
+    background-color: white;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+
+.no-image {
+    background-color: #e6e0d0;
+    color: #888;
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-info {
+    padding: 15px;
+}
+
+.product-info h3 {
+    color: var(--turquoise-dark);
+    font-size: 17px;
+}
+
+.short-text {
+    font-size: 14px;
+    color: #666;
+}
+
+.price {
+    color: var(--gold);
+    font-weight: bold;
+    font-size: 18px;
+    margin: 6px 0 10px 0;
+}
+
+/* Product details page */
+.product-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 30px;
+    background-color: white;
+    padding: 25px;
+    border-radius: 10px;
+}
+
+.product-detail img {
+    width: 100%;
+    border-radius: 8px;
+}
+
+.product-detail .no-image {
+    height: 320px;
+    border-radius: 8px;
+}
+
+/* Cart table */
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    background-color: white;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 12px;
+    border-bottom: 1px solid #eee;
+    text-align: right;
+}
+
+th {
+    background-color: var(--turquoise);
+    color: white;
+}
+
+.remove-link {
+    color: #c0392b;
+}
+
+.total {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--turquoise-dark);
+    margin: 20px 0;
+}
+
+/* Forms and messages */
+.form-box {
+    background-color: white;
+    max-width: 450px;
+    margin: 0 auto;
+    padding: 25px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.form-box label {
+    display: block;
+    margin-top: 10px;
+}
+
+.form-box input, .form-box textarea {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: inherit;
+    margin-bottom: 5px;
+}
+
+.form-box button {
+    margin-top: 15px;
+    width: 100%;
+}
+
+.form-link {
+    margin-top: 15px;
+    text-align: center;
+}
+
+.message {
+    padding: 10px;
+    border-radius: 6px;
+    margin-bottom: 10px;
+}
+
+.error {
+    background-color: #fdeaea;
+    color: #c0392b;
+}
+
+.success {
+    background-color: #e6f6ec;
+    color: #1e8449;
+}
+
+.info {
+    background-color: #e6f3f6;
+    color: var(--turquoise-dark);
+}
+
+/* Footer */
+.site-footer {
+    background-color: var(--turquoise-dark);
+    color: white;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 3px solid var(--gold);
+}
+
+.footer-inner {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+}
+
+.site-footer h3 {
+    color: var(--gold);
+}
+
+.site-footer a {
+    display: block;
+    color: white;
+}
+
+.copyright {
+    text-align: center;
+    padding: 15px 0;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 14px;
+}
