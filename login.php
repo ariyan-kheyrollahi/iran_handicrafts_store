@@ -17,8 +17,15 @@ if ($_SERVER['REQUEST_METHOD'] == "POST") {
         session_regenerate_id(true);
         $_SESSION['user_id'] = $user_id;
         $_SESSION['user_name'] = $user_name;
+    if (isset($_GET['add']) && intval($_GET['add']) > 0) {
+        $product_id = intval($_GET['add']);
+        header("Location: cart.php?add=" . $product_id);
+    } elseif (isset($_GET['need'])) {
+        header("Location: cart.php");
+    } else {
         header("Location: index.php");
-        exit;
+    }
+    exit;
     } else {
         $error = "ایمیل یا رمز عبور اشتباه است.";
     }
@@ -29,12 +36,12 @@ include "includes/header.php";
 ?>
 <section class="container section">
     <div class="form-box">
-        <h1 class="section-title">ورود</h1>
+        <h1 class="section-title">ورود به حساب کاربری</h1>
         <?php if (isset($_GET['registered'])) { ?>
             <p class="message success">ثبت‌نام انجام شد. اکنون وارد شوید.</p>
         <?php } ?>
         <?php if (isset($_GET['need'])) { ?>
-            <p class="message info">برای استفاده از سبد خرید ابتدا وارد شوید.</p>
+            <p class="message info">برای استفاده از سبد خرید لازم است وارد حساب کاربری خود بشوید.</p>
         <?php } ?>
         <?php if ($error != "") { ?>
             <p class="message error"><?php echo $error; ?></p>

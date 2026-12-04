@@ -15,7 +15,6 @@ include "includes/header.php";
 
 <!-- Introduction -->
 <section class="container section">
-    <h2 class="section-title">صنایع‌دستی ایران</h2>
     <p class="section-text">صنایع‌دستی ایران حاصل قرن‌ها هنر، صبر و ذوق مردمی است که زیبایی را در زندگی روزمره جا داده‌اند. هر اثر، داستانی از شهر و دیاری است که در آن ساخته شده است.</p>
 </section>
 

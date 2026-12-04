@@ -1,8 +1,18 @@
 <?php
-// Count the items in the cart to show in the menu
+// Count the items in the logged-in user's cart
 $cart_count = 0;
-if (isset($_SESSION['cart'])) {
-    $cart_count = array_sum($_SESSION['cart']);
+
+if (isset($_SESSION['user_id'])) {
+    $user_id = intval($_SESSION['user_id']);
+
+    $count_result = mysqli_query($conn, "
+        SELECT SUM(quantity) AS total
+        FROM cart_items
+        WHERE user_id = $user_id
+    ");
+
+    $count_data = mysqli_fetch_assoc($count_result);
+    $cart_count = $count_data['total'] ?? 0;
 }
 ?>
 <!-- Top of every page: head, header and main menu -->
@@ -17,13 +27,17 @@ if (isset($_SESSION['cart'])) {
 <body>
 <header class="site-header">
     <div class="container header-inner">
-        <a href="index.php" class="logo">✦ صنایع‌دستی ایران</a>
+        <a href="index.php" class="logo">
+            <span class="logo-mark">✦</span>
+            <span>صنایع‌دستی ایران</span>
+        </a>
+
         <nav class="main-nav">
             <a href="index.php">خانه</a>
             <a href="products.php">محصولات</a>
             <a href="about.php">درباره ما</a>
-            <a href="cart.php">سبد خرید (<?php echo $cart_count; ?>)</a>
-            <!-- Show the user name and logout, or the login and register links -->
+            <a href="cart.php" class="cart-link">سبد خرید <span class="cart-count"><?php echo $cart_count; ?></span></a>
+
             <?php if (isset($_SESSION['user_id'])) { ?>
                 <span class="user-name">سلام، <?php echo htmlspecialchars($_SESSION['user_name']); ?></span>
                 <a href="logout.php">خروج</a>

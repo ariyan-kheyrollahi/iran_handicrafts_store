@@ -1,52 +1,72 @@
 <?php
-// Shopping cart page. The cart is saved in the session as: product number => quantity
 include "includes/db.php";
 
-// Only logged in users can use the cart
+// کاربر باید وارد حسابش شده باشد
 if (!isset($_SESSION['user_id'])) {
-    header("Location: login.php?need=login");
+    $add = isset($_GET['add']) ? intval($_GET['add']) : 0;
+    header("Location: login.php?need=login&add=" . $add);
     exit;
 }
 
-// Create an empty cart if there is none
-if (!isset($_SESSION['cart'])) {
-    $_SESSION['cart'] = array();
-}
+$user_id = intval($_SESSION['user_id']);
 
-// Add a product: cart.php?add=ID
+// افزودن محصول به سبد خرید
 if (isset($_GET['add'])) {
-    $id = intval($_GET['add']);
-    $check = mysqli_query($conn, "SELECT id FROM products WHERE id = $id");
+    $product_id = intval($_GET['add']);
+
+    $check = mysqli_query($conn, "SELECT id FROM products WHERE id = $product_id");
+
     if (mysqli_num_rows($check) == 1) {
-        if (isset($_SESSION['cart'][$id])) {
-            $_SESSION['cart'][$id] = $_SESSION['cart'][$id] + 1;
-        } else {
-            $_SESSION['cart'][$id] = 1;
-        }
+        mysqli_query($conn, "
+            INSERT INTO cart_items (user_id, product_id, quantity)
+            VALUES ($user_id, $product_id, 1)
+            ON DUPLICATE KEY UPDATE quantity = quantity + 1
+        ");
     }
+
     header("Location: cart.php");
     exit;
 }
 
-// Remove a product: cart.php?remove=ID
+// حذف محصول از سبد خرید
 if (isset($_GET['remove'])) {
-    $id = intval($_GET['remove']);
-    unset($_SESSION['cart'][$id]);
+    $product_id = intval($_GET['remove']);
+
+    mysqli_query($conn, "
+        DELETE FROM cart_items
+        WHERE user_id = $user_id AND product_id = $product_id
+    ");
+
     header("Location: cart.php");
     exit;
 }
 
 $page_title = "سبد خرید";
 include "includes/header.php";
-// Total price of the cart
+
+// دریافت محصولات انتخاب شده توسط همین کاربر
+$result = mysqli_query($conn, "
+    SELECT products.*, cart_items.quantity
+    FROM cart_items
+    INNER JOIN products ON cart_items.product_id = products.id
+    WHERE cart_items.user_id = $user_id
+");
+
 $total = 0;
 ?>
+
 <section class="container section">
     <h1 class="section-title">سبد خرید</h1>
-    <?php if (count($_SESSION['cart']) == 0) { ?>
+
+    <?php if (mysqli_num_rows($result) == 0) { ?>
+
         <p class="section-text">سبد خرید شما خالی است.</p>
-        <p class="section-text"><a href="products.php" class="btn">مشاهده محصولات</a></p>
+        <p class="section-text">
+            <a href="products.php" class="btn">مشاهده محصولات</a>
+        </p>
+
     <?php } else { ?>
+
         <div class="table-wrap">
             <table>
                 <tr>
@@ -56,26 +76,52 @@ $total = 0;
                     <th>جمع</th>
                     <th>حذف</th>
                 </tr>
-                <!-- Show one row for each product in the cart and add its price to the total -->
-                <?php foreach ($_SESSION['cart'] as $id => $quantity) { ?>
-                    <?php $result = mysqli_query($conn, "SELECT * FROM products WHERE id = $id"); ?>
-                    <?php $product = mysqli_fetch_assoc($result); ?>
-                    <?php if ($product) { ?>
-                        <?php $sum = $product['price'] * $quantity; ?>
-                        <?php $total = $total + $sum; ?>
-                        <tr>
-                            <td><?php echo htmlspecialchars($product['name']); ?></td>
-                            <td><?php echo number_format($product['price']); ?> تومان</td>
-                            <td><?php echo $quantity; ?></td>
-                            <td><?php echo number_format($sum); ?> تومان</td>
-                            <td><a href="cart.php?remove=<?php echo $id; ?>" class="remove-link">حذف</a></td>
-                        </tr>
-                    <?php } ?>
+
+                <?php while ($product = mysqli_fetch_assoc($result)) { ?>
+
+                    <?php
+                    $sum = $product['price'] * $product['quantity'];
+                    $total = $total + $sum;
+                    ?>
+
+                    <tr>
+                        <td>
+                            <?php echo htmlspecialchars($product['name']); ?>
+                        </td>
+
+                        <td>
+                            <?php echo number_format($product['price']); ?> تومان
+                        </td>
+
+                        <td>
+                            <?php echo $product['quantity']; ?>
+                        </td>
+
+                        <td>
+                            <?php echo number_format($sum); ?> تومان
+                        </td>
+
+                        <td>
+                            <a href="cart.php?remove=<?php echo $product['id']; ?>"
+                               class="remove-link">حذف</a>
+                        </td>
+                    </tr>
+
                 <?php } ?>
+
             </table>
         </div>
-        <p class="total">مجموع کل: <?php echo number_format($total); ?> تومان</p>
-        <p class="section-text"><a href="products.php" class="btn">بازگشت به صفحه محصولات</a></p>
+
+        <p class="total">
+            مجموع کل: <?php echo number_format($total); ?> تومان
+        </p>
+
+        <p class="section-text">
+            <a href="products.php" class="btn">بازگشت به صفحه محصولات</a>
+        </p>
+
     <?php } ?>
+
 </section>
+
 <?php include "includes/footer.php"; ?>
